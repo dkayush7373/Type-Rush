@@ -1,0 +1,1 @@
+{"name":"type-rush","type":"module","private":true,"scripts":{"dev":"node dev.mjs","build":"node build.mjs","test":"node race.test.js"},"devDependencies":{"@fontsource-variable/space-grotesk":"latest","@fontsource/barlow-condensed":"latest","@napi-rs/canvas":"^1.2.1","esbuild":"latest","happy-dom":"^21.0.4","lucide":"latest"}}

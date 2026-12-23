@@ -270,3 +270,19 @@ test('every weather field animates deterministically without retaining old frame
   assert.ok(render(0).equals(initial),id)
  }
 })
+test('built asset keys are root-relative and resolve chunk imports',async()=>{
+ const {assets}=await import('./build.mjs')
+ const bundle=await assets()
+ const keys=Object.keys(bundle)
+ assert.ok(keys.includes('/game.js'))
+ for(const key of keys){
+  assert.ok(key.startsWith('/'),key)
+  assert.ok(!key.includes('\\')&&!key.includes(':'),key)
+ }
+ for(const key of keys.filter(k=>k.endsWith('.js'))){
+  const code=Buffer.from(bundle[key][1],'base64').toString('utf8')
+  for(const [,ref] of code.matchAll(/["']\.\/([^"']+\.js)["']/g)){
+   assert.ok(Object.hasOwn(bundle,'/'+ref),`${key} missing /${ref}`)
+  }
+ }
+})

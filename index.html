@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100a24"><title>Type Rush — 3D Typing Racer</title>
+<link rel="icon" href="/helmet.svg"><link rel="stylesheet" href="/style.css?v=2">
+</head><body>
+<section id="home">
+<header><button id="profile" aria-label="Edit driver name"><img src="/helmet.svg" alt=""><span><strong><span id="name">Rookie</span><i data-lucide="pencil"></i></strong><small><b id="lvl">LV 1</b><span class="bar"><i id="xp"></i></span></small></span></button>
+<nav><button id="garage" aria-label="Garage"><i data-lucide="car-front"></i><span>Garage</span></button><button id="stats" aria-label="Stats"><i data-lucide="trophy"></i><span>Stats</span></button><b></b><button class="sound" aria-label="Sound effects"></button><button id="settings" aria-label="Settings"><i data-lucide="settings"></i></button></nav></header>
+<button id="fullscreen" aria-label="Fullscreen" title="Fullscreen" hidden><i data-lucide="maximize"></i></button>
+<main>
+<h1><svg role="img" aria-label="Type Rush" viewBox="0 0 460 203">
+<defs>
+<linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#cfcaef"/></linearGradient>
+<linearGradient id="red" x2=".12" y2="1"><stop stop-color="#ff5584"/><stop offset=".51" stop-color="#ff1969"/><stop offset="1" stop-color="#ff0057"/></linearGradient>
+</defs>
+<g transform="translate(68 3) skewX(-14)" fill="url(#white)" fill-rule="evenodd">
+<path d="M0 0H92V23H63V92H29V23H0Z M96 0H132L149 32L165 0H200L164 58V92H130V58Z M205 0H280L294 14V53L281 66H239V92H205Z M239 21V44H259L262 41V24L259 21Z M301 0H388V22H334V35H381V55H334V70H388V92H301Z"/>
+<path d="M-49 1H-5V7H-25Z M-36 11H-5V16H-15Z" fill="#fff"/>
+</g>
+<g transform="translate(44 102) skewX(-14)" fill="url(#red)" fill-rule="evenodd">
+<path d="M0 0H82L96 14V48L83 60H78L99 95H60L42 64H35V95H0Z M35 22V43H58L61 40V25L58 22Z M103 0H138V69L142 73H163L167 69V0H202V81L188 95H117L103 81Z M222 0H304V22H247L244 25V33L247 36L294 41L306 53V81L292 95H209V72H268L271 69V61L268 58L222 53L209 40V13Z M314 0H349V35H376V0H411V95H376V58H349V95H314Z"/>
+<path fill="#ff3679" d="M-42 1H-5V8H-24Z M-30 13H-5V18H-13Z"/>
+</g></svg></h1>
+<div class="tag">Type fast. Drive faster.</div>
+<div class="modes">
+<button class="mode hot" id="solo"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M3 26H0L6 2H9ZM10 3c6-4 11 4 18 0l-4 15c-7 4-12-4-18 0z"/><path fill="#f32264" d="M10 7l4-.2 1-4-4 .2zm4-.2 4 1 1-4-4-1zm4 1-1 4 4 1 1-4zm4 1 4-.7 1-4-4 .7zm-9 2-4 .2-1 4 4-.2zm0 0 4 1-1 4-4-1zm8 2 4-.7-1 4-4 .7z"/></svg>Solo Race</button>
+<button class="mode" id="online"><i data-lucide="globe"></i>Online Race</button>
+<button class="mode" id="friends"><i data-lucide="users"></i>Play with Friends</button>
+</div></main>
+<footer><button id="help"><i data-lucide="keyboard"></i>How to play</button>
+<div id="radio"><div id="wave"><i></i><i></i><i></i><i></i><i></i></div><button id="track" aria-label="Playlist" title="Playlist">Midnight Run</button><button id="play" aria-label="Play music"><i data-lucide="play"></i></button><button id="skip" aria-label="Next track"><i data-lucide="skip-forward"></i></button></div></footer>
+</section>
+<section id="race" hidden>
+<div id="road"><canvas id="world"></canvas><canvas id="weather" aria-hidden="true"></canvas></div>
+<div id="hud"><button id="exit" aria-label="Exit race"><i data-lucide="x"></i></button><div class="meter"><strong id="wpm">0</strong> WPM</div><div class="meter"><strong id="acc">100%</strong> ACCURACY</div><div id="timer">0:00.0</div><button class="sound" aria-label="Sound effects"></button></div>
+<div id="rank"></div>
+<div id="rev"><span id="rpm">900</span> RPM <b id="nitro">Charge</b><div><i></i></div></div>
+<div id="ready"></div>
+<div id="dash">
+<div class="progress"><span id="done"></span><div id="marker" aria-hidden="true"></div></div>
+<div id="dashInfo"><span id="place"></span><span id="streak"></span><span id="count"></span></div>
+<div id="prompt"><div id="words"></div></div>
+<div id="hint"></div><small class="pcOnly shortcuts">Esc · Quit &nbsp; Tab · Restart</small></div></section>
+<input id="type-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" enterkeyhint="done" aria-label="Typing input" tabindex="-1"><dialog id="modal"></dialog><div id="toasts" role="status" aria-live="polite" popover="manual"></div>
+<script type="module" src="/game.js"></script></body></html>

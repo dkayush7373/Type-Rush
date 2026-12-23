@@ -1,6 +1,7 @@
 import {loadImage,createCanvas} from '@napi-rs/canvas'
 import {build} from 'esbuild'
 import {readFileSync as read,mkdirSync,writeFileSync,cpSync} from 'node:fs'
+import {basename} from 'node:path'
 let artwork
 async function homeArtwork(){
  const image=await loadImage('public/sunset.png')
@@ -18,7 +19,7 @@ export async function assets(){
  add('/bar.woff2','font/woff2','node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-italic.woff2')
  add('/space.woff2','font/woff2','node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2')
  const js=await build({entryPoints:['game.js'],write:false,format:'esm',splitting:true,outdir:'dist/browser',bundle:true,minify:true})
- for(const file of js.outputFiles)add('/'+file.path.split('/').pop(),'text/javascript',file.contents)
+ for(const file of js.outputFiles)add('/'+basename(file.path),'text/javascript',file.contents)
  return data
 }
 if(process.argv[1]?.endsWith('build.mjs')){
